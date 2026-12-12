@@ -296,6 +296,54 @@ body {
   color: var(--muted);
 }
 
+/* 추천 동선: 순서가 보이도록 한 줄로 늘어놓고, 번호는 같은 파란색 */
+.route-hint {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cards--route {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card .leg {
+  font-size: 0.85rem;
+}
+
+.pin--num span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 2px;
+  border-width: 2px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .footer {
   padding: 20px 0 40px;
   border-top: 1px solid var(--line);

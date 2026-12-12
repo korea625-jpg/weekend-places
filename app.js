@@ -5,6 +5,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const regionsEl = document.getElementById("regions");
+  const routesSectionEl = document.getElementById("routes-section");
+  const routesEl = document.getElementById("routes");
   const cardsEl = document.getElementById("cards");
   const statusEl = document.getElementById("status");
   const layoutEl = document.getElementById("layout");
@@ -12,8 +14,9 @@
   const mapEl = document.getElementById("map");
   const mapNoteEl = document.getElementById("map-note");
 
-  let data = { regions: [], places: [] };
-  let selected = null;
+  let data = { regions: [], places: [], routes: [] };
+  let selected = null;   // 고른 지역
+  let routeIndex = null; // 고른 동선(null이면 전체 장소)
   let activeId = null;
 
   let map = null;
@@ -45,6 +48,30 @@
     return data.places.filter((place) => place.region === region);
   }
 
+  function routesOf(region) {
+    return data.routes.filter((route) => route.region === region);
+  }
+
+  // 동선에 적힌 장소 이름을 실제 장소로 바꾼다. 없는 이름은 건너뛴다.
+  function stopsOf(route) {
+    return route.stops
+      .map((name) => data.places.find((place) => place.region === route.region && place.name === name))
+      .filter(Boolean);
+  }
+
+  // 두 장소 사이의 직선거리(km)
+  function distanceKm(a, b) {
+    const rad = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * rad;
+    const dLng = (b.lng - a.lng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  }
+
+  function formatKm(value) {
+    return value < 100 ? value.toFixed(1) : String(Math.round(value));
+  }
+
   function setStatus(message, kind) {
     statusEl.textContent = message;
     statusEl.className = "status" + (kind ? " " + kind : "");
@@ -67,10 +94,11 @@
     pinLayer = L.layerGroup().addTo(map);
   }
 
-  function pinIcon(active) {
+  function pinIcon(active, label) {
+    const numbered = label !== undefined && label !== null;
     return L.divIcon({
-      className: "pin" + (active ? " pin--active" : ""),
-      html: "<span></span>",
+      className: "pin" + (numbered ? " pin--num" : "") + (active ? " pin--active" : ""),
+      html: "<span>" + (numbered ? String(Number(label)) : "") + "</span>",
       iconSize: [28, 28],
       iconAnchor: [14, 14],
       popupAnchor: [0, -16],
@@ -81,6 +109,11 @@
     const box = make("div", "popup");
     box.append(make("span", "kind", place.kind), make("h3", "", place.name), make("p", "", place.desc));
     return box;
+  }
+
+  // 동선 선은 CSS의 대표 파란색을 그대로 가져와서 색을 통일한다.
+  function routeColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--blue").trim() || "#1560d4";
   }
 
   function fitTo(points) {
@@ -95,17 +128,21 @@
     }
   }
 
-  function renderPins(places) {
+  // options.route가 true면 방문 순서대로 번호를 붙이고 점선으로 잇는다.
+  function renderPins(places, options = {}) {
     if (!map) return;
     pinLayer.clearLayers();
     markers.clear();
 
     const points = [];
-    places.filter(hasCoords).forEach((place) => {
+    places.forEach((place, index) => {
+      if (!hasCoords(place)) return;
+      const label = options.route ? index + 1 : null;
       const marker = L.marker([place.lat, place.lng], {
-        icon: pinIcon(false),
+        icon: pinIcon(false, label),
         title: place.name,
         riseOnHover: true,
+        label,
       });
       marker.bindPopup(popupContent(place));
       marker.on("click", () => setActive(place._id, { scroll: true }));
@@ -113,6 +150,16 @@
       markers.set(place._id, marker);
       points.push([place.lat, place.lng]);
     });
+
+    if (options.route && points.length > 1) {
+      L.polyline(points, {
+        color: routeColor(),
+        weight: 4,
+        opacity: 0.85,
+        dashArray: "8 8",
+        interactive: false,
+      }).addTo(pinLayer);
+    }
     fitTo(points);
 
     const missing = places.length - points.length;
@@ -125,14 +172,14 @@
       const previous = cardEls.get(activeId);
       if (previous) previous.classList.remove("is-active");
       const previousMarker = markers.get(activeId);
-      if (previousMarker) previousMarker.setIcon(pinIcon(false));
+      if (previousMarker) previousMarker.setIcon(pinIcon(false, previousMarker.options.label));
     }
     activeId = id;
 
     const card = cardEls.get(id);
     if (card) card.classList.add("is-active");
     const marker = markers.get(id);
-    if (marker) marker.setIcon(pinIcon(true));
+    if (marker) marker.setIcon(pinIcon(true, marker.options.label));
 
     if (options.scroll && card) {
       card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
@@ -144,7 +191,7 @@
     }
   }
 
-  /* ---------- 지역 버튼·카드 ---------- */
+  /* ---------- 지역·동선 버튼 ---------- */
 
   function renderRegions() {
     regionsEl.replaceChildren();
@@ -166,12 +213,56 @@
     });
   }
 
-  function renderCards(places) {
+  function renderRoutes(region) {
+    const routes = routesOf(region);
+    routesEl.replaceChildren();
+    routesSectionEl.hidden = routes.length === 0;
+    if (routes.length === 0) return;
+
+    const all = make("button", "chip");
+    all.type = "button";
+    all.dataset.route = "all";
+    all.append(make("span", "", "전체 장소"), make("span", "count", String(placesOf(region).length) + "곳"));
+    all.addEventListener("click", () => selectRoute(null));
+    routesEl.append(all);
+
+    routes.forEach((route, index) => {
+      const button = make("button", "chip");
+      button.type = "button";
+      button.dataset.route = String(index);
+      button.append(make("span", "", route.title), make("span", "count", String(stopsOf(route).length) + "곳"));
+      button.addEventListener("click", () => selectRoute(index));
+      routesEl.append(button);
+    });
+    markRouteSelected();
+  }
+
+  function markRouteSelected() {
+    const current = routeIndex === null ? "all" : String(routeIndex);
+    routesEl.querySelectorAll(".chip").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.route === current));
+    });
+  }
+
+  /* ---------- 카드 ---------- */
+
+  // options.numbered가 true면 방문 순서 번호와 앞 장소와의 직선거리를 보여 준다.
+  function renderCards(places, options = {}) {
     cardsEl.replaceChildren();
     cardEls.clear();
-    places.forEach((place) => {
+    cardsEl.classList.toggle("cards--route", Boolean(options.numbered));
+
+    places.forEach((place, index) => {
       const card = make("li", "card");
-      card.append(make("span", "kind", place.kind), make("h3", "", place.name), make("p", "", place.desc));
+      const top = make("div", "card-top");
+      if (options.numbered) top.append(make("span", "order", String(index + 1)));
+      top.append(make("span", "kind", place.kind));
+      card.append(top, make("h3", "", place.name), make("p", "", place.desc));
+
+      if (options.numbered && index > 0 && hasCoords(place) && hasCoords(places[index - 1])) {
+        const km = distanceKm(places[index - 1], place);
+        card.append(make("p", "leg", "앞 장소에서 직선 약 " + formatKm(km) + "km"));
+      }
 
       const actions = make("div", "card-actions");
       if (isHttpUrl(place.source)) {
@@ -194,16 +285,12 @@
     });
   }
 
-  function select(region) {
-    selected = region;
-    activeId = null;
-    history.replaceState(null, "", "#" + encodeURIComponent(region));
-    markSelected();
+  /* ---------- 화면 전환 ---------- */
 
+  function showAll(region) {
     const places = placesOf(region);
     renderCards(places);
     renderPins(places);
-
     if (places.length === 0) {
       setStatus(region + " 장소는 아직 정리 중이에요. 곧 채워질 예정이에요.", "empty");
     } else {
@@ -211,11 +298,43 @@
     }
   }
 
+  function selectRoute(index) {
+    routeIndex = index;
+    activeId = null;
+    markRouteSelected();
+
+    if (index === null) {
+      showAll(selected);
+      return;
+    }
+    const route = routesOf(selected)[index];
+    const stops = stopsOf(route);
+    renderCards(stops, { numbered: true });
+    renderPins(stops, { route: true });
+
+    let total = 0;
+    for (let i = 1; i < stops.length; i += 1) {
+      if (hasCoords(stops[i - 1]) && hasCoords(stops[i])) total += distanceKm(stops[i - 1], stops[i]);
+    }
+    const distance = stops.length > 1 ? ", 직선거리 약 " + formatKm(total) + "km" : "";
+    setStatus(selected + " · " + route.title + " — " + stops.length + "곳" + distance, "");
+  }
+
+  function select(region) {
+    selected = region;
+    routeIndex = null;
+    activeId = null;
+    history.replaceState(null, "", "#" + encodeURIComponent(region));
+    markSelected();
+    renderRoutes(region);
+    showAll(region);
+  }
+
   function init(json) {
     if (!Array.isArray(json.regions) || !Array.isArray(json.places)) {
       throw new Error("places.json 형식이 올바르지 않아요.");
     }
-    data = json;
+    data = { regions: json.regions, places: json.places, routes: Array.isArray(json.routes) ? json.routes : [] };
     data.places.forEach((place, index) => { place._id = index; });
 
     initMap();
