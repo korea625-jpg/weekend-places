@@ -222,10 +222,14 @@ body {
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 4px;
 }
 
 .card-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* 손가락으로 누르기 편한 높이 */
+  padding: 0 4px;
   color: var(--blue);
   font-size: 0.9rem;
   font-weight: 600;
@@ -235,7 +239,8 @@ body {
 .card-actions a:hover { text-decoration: underline; }
 
 .map-btn {
-  padding: 5px 12px;
+  min-height: 44px; /* 손가락으로 누르기 편한 높이 */
+  padding: 5px 16px;
   border: 1.5px solid var(--blue);
   border-radius: 999px;
   background: var(--card);
