@@ -1,0 +1,117 @@
+{
+  "regions": ["서울", "부산", "강릉", "제주도"],
+  "places": [
+    {
+      "region": "서울",
+      "name": "경복궁",
+      "desc": "조선 왕조의 으뜸 궁궐",
+      "kind": "궁궐",
+      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+    },
+    {
+      "region": "서울",
+      "name": "창덕궁",
+      "desc": "경복궁과 나란한 조선의 궁궐",
+      "kind": "궁궐",
+      "source": "https://www.wikitree.co.kr/articles/1022222"
+    },
+    {
+      "region": "서울",
+      "name": "남산(N서울타워)",
+      "desc": "서울 도심의 산, 정상에 N서울타워",
+      "kind": "산",
+      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+    },
+    {
+      "region": "서울",
+      "name": "국립중앙박물관",
+      "desc": "한국 역사와 문화를 담은 대표 박물관",
+      "kind": "박물관",
+      "source": "https://www.wikitree.co.kr/articles/1022222"
+    },
+    {
+      "region": "서울",
+      "name": "북촌한옥마을",
+      "desc": "경복궁과 창덕궁 사이의 한옥 골목",
+      "kind": "마을",
+      "source": "https://mediahub.seoul.go.kr/archives/2018883"
+    },
+    {
+      "region": "부산",
+      "name": "해운대해수욕장",
+      "desc": "부산을 대표하는 해변 휴양지",
+      "kind": "해변",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "태종대",
+      "desc": "영도 끝자락의 해안 절경 명승지",
+      "kind": "해안",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "감천문화마을",
+      "desc": "'부산의 마추픽추'로 불리는 마을",
+      "kind": "마을",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "송도해수욕장",
+      "desc": "대한민국 제1호 해수욕장",
+      "kind": "해변",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "부산",
+      "name": "자갈치시장",
+      "desc": "부산의 정취가 담긴 대표 시장",
+      "kind": "시장",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "강릉",
+      "name": "경포대",
+      "desc": "관동팔경 중 으뜸으로 꼽히는 누각",
+      "kind": "누각",
+      "source": "https://m.seoul.co.kr/news/2015/04/30/20150430026004"
+    },
+    {
+      "region": "강릉",
+      "name": "경포해변",
+      "desc": "길게 펼쳐진 강릉 대표 해변",
+      "kind": "해변",
+      "source": "https://v.daum.net/v/BNW6Wxo953"
+    },
+    {
+      "region": "강릉",
+      "name": "오죽헌",
+      "desc": "신사임당과 율곡이 살았던 집",
+      "kind": "고택",
+      "source": "https://m.seoul.co.kr/news/2015/04/30/20150430026004"
+    },
+    {
+      "region": "강릉",
+      "name": "정동진",
+      "desc": "바다에서 가장 가까운 기차역과 해돋이",
+      "kind": "해변",
+      "source": "https://v.daum.net/v/BNW6Wxo953"
+    },
+    {
+      "region": "강릉",
+      "name": "안목해변",
+      "desc": "커피거리를 마주한 강릉의 바다",
+      "kind": "해변",
+      "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    },
+    {
+      "region": "강릉",
+      "name": "주문진",
+      "desc": "항구와 수산시장으로 유명한 곳",
+      "kind": "항구",
+      "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    }
+  ]
+}
