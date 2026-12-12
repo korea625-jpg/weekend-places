@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주도"],
+  "regions": ["서울", "부산", "강릉", "경주", "제주도"],
   "places": [
     {
       "region": "서울",
@@ -144,6 +144,87 @@
       "lat": 37.8919,
       "lng": 128.8301,
       "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
+    },
+    {
+      "region": "경주",
+      "name": "불국사",
+      "desc": "유네스코 세계유산으로 등재된 사찰",
+      "kind": "사찰",
+      "lat": 35.7890,
+      "lng": 129.3309,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "석굴암",
+      "desc": "토함산에 돌로 쌓아 만든 석굴 사원",
+      "kind": "석굴",
+      "lat": 35.7948,
+      "lng": 129.3492,
+      "source": "https://www.korea.kr/news/reporterView.do?newsId=148973020"
+    },
+    {
+      "region": "경주",
+      "name": "첨성대",
+      "desc": "신라 시대의 천문 관측소",
+      "kind": "유적",
+      "lat": 35.8347,
+      "lng": 129.2190,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "대릉원",
+      "desc": "신라 고분 23기가 모여 있는 곳",
+      "kind": "고분",
+      "lat": 35.8389,
+      "lng": 129.2119,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "동궁과 월지",
+      "desc": "연못에 전각이 비치는 신라 별궁 터",
+      "kind": "궁터",
+      "lat": 35.8347,
+      "lng": 129.2264,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "국립경주박물관",
+      "desc": "신라 역사와 미술을 전시하는 박물관",
+      "kind": "박물관",
+      "lat": 35.8290,
+      "lng": 129.2280,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4181.html"
+    },
+    {
+      "region": "경주",
+      "name": "월정교",
+      "desc": "월성과 남산을 잇던 통일신라 다리",
+      "kind": "다리",
+      "lat": 35.8293,
+      "lng": 129.2181,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "교촌마을",
+      "desc": "전통 한옥이 모여 있는 마을",
+      "kind": "마을",
+      "lat": 35.8296,
+      "lng": 129.2149,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
+    },
+    {
+      "region": "경주",
+      "name": "황리단길",
+      "desc": "기와지붕 아래 카페와 공방이 모인 거리",
+      "kind": "거리",
+      "lat": 35.8389,
+      "lng": 129.2098,
+      "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
     }
   ]
 }
