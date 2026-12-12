@@ -6,6 +6,7 @@
       "name": "경복궁",
       "desc": "조선 왕조의 으뜸 궁궐",
       "kind": "궁궐",
+      "indoor": false,
       "lat": 37.5798,
       "lng": 126.9767,
       "source": "https://mediahub.seoul.go.kr/archives/2018883"
@@ -15,6 +16,7 @@
       "name": "창덕궁",
       "desc": "경복궁과 나란한 조선의 궁궐",
       "kind": "궁궐",
+      "indoor": false,
       "lat": 37.5824,
       "lng": 126.9917,
       "source": "https://www.wikitree.co.kr/articles/1022222"
@@ -24,6 +26,7 @@
       "name": "남산(N서울타워)",
       "desc": "서울 도심의 산, 정상에 N서울타워",
       "kind": "산",
+      "indoor": false,
       "lat": 37.5513,
       "lng": 126.9883,
       "source": "https://mediahub.seoul.go.kr/archives/2018883"
@@ -33,6 +36,7 @@
       "name": "국립중앙박물관",
       "desc": "한국 역사와 문화를 담은 대표 박물관",
       "kind": "박물관",
+      "indoor": true,
       "lat": 37.5240,
       "lng": 126.9803,
       "source": "https://www.wikitree.co.kr/articles/1022222"
@@ -42,6 +46,7 @@
       "name": "북촌한옥마을",
       "desc": "경복궁과 창덕궁 사이의 한옥 골목",
       "kind": "마을",
+      "indoor": false,
       "lat": 37.5824,
       "lng": 126.9859,
       "source": "https://mediahub.seoul.go.kr/archives/2018883"
@@ -51,6 +56,7 @@
       "name": "해운대해수욕장",
       "desc": "부산을 대표하는 해변 휴양지",
       "kind": "해변",
+      "indoor": false,
       "lat": 35.1593,
       "lng": 129.1586,
       "source": "https://www.wikitree.co.kr/articles/393423"
@@ -60,6 +66,7 @@
       "name": "태종대",
       "desc": "영도 끝자락의 해안 절경 명승지",
       "kind": "해안",
+      "indoor": false,
       "lat": 35.0585,
       "lng": 129.0877,
       "source": "https://www.wikitree.co.kr/articles/393423"
@@ -69,6 +76,7 @@
       "name": "감천문화마을",
       "desc": "'부산의 마추픽추'로 불리는 마을",
       "kind": "마을",
+      "indoor": false,
       "lat": 35.0963,
       "lng": 129.0088,
       "source": "https://www.wikitree.co.kr/articles/393423"
@@ -78,6 +86,7 @@
       "name": "송도해수욕장",
       "desc": "대한민국 제1호 해수욕장",
       "kind": "해변",
+      "indoor": false,
       "lat": 35.0755,
       "lng": 129.0173,
       "source": "https://www.wikitree.co.kr/articles/393423"
@@ -87,6 +96,7 @@
       "name": "자갈치시장",
       "desc": "부산의 정취가 담긴 대표 시장",
       "kind": "시장",
+      "indoor": false,
       "lat": 35.0957,
       "lng": 129.0251,
       "source": "https://www.wikitree.co.kr/articles/393423"
@@ -96,6 +106,7 @@
       "name": "경포대",
       "desc": "관동팔경 중 으뜸으로 꼽히는 누각",
       "kind": "누각",
+      "indoor": false,
       "lat": 37.7950,
       "lng": 128.8966,
       "source": "https://m.seoul.co.kr/news/2015/04/30/20150430026004"
@@ -105,6 +116,7 @@
       "name": "경포해변",
       "desc": "길게 펼쳐진 강릉 대표 해변",
       "kind": "해변",
+      "indoor": false,
       "lat": 37.8045,
       "lng": 128.9053,
       "source": "https://v.daum.net/v/BNW6Wxo953"
@@ -114,6 +126,7 @@
       "name": "오죽헌",
       "desc": "신사임당과 율곡이 살았던 집",
       "kind": "고택",
+      "indoor": false,
       "lat": 37.7786,
       "lng": 128.8778,
       "source": "https://m.seoul.co.kr/news/2015/04/30/20150430026004"
@@ -123,6 +136,7 @@
       "name": "정동진",
       "desc": "바다에서 가장 가까운 기차역과 해돋이",
       "kind": "해변",
+      "indoor": false,
       "lat": 37.6903,
       "lng": 129.0323,
       "source": "https://v.daum.net/v/BNW6Wxo953"
@@ -132,6 +146,7 @@
       "name": "안목해변",
       "desc": "커피거리를 마주한 강릉의 바다",
       "kind": "해변",
+      "indoor": false,
       "lat": 37.7736,
       "lng": 128.9454,
       "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
@@ -141,6 +156,7 @@
       "name": "주문진",
       "desc": "항구와 수산시장으로 유명한 곳",
       "kind": "항구",
+      "indoor": false,
       "lat": 37.8919,
       "lng": 128.8301,
       "source": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5063"
@@ -150,6 +166,7 @@
       "name": "불국사",
       "desc": "유네스코 세계유산으로 등재된 사찰",
       "kind": "사찰",
+      "indoor": false,
       "lat": 35.7890,
       "lng": 129.3309,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -159,6 +176,7 @@
       "name": "석굴암",
       "desc": "토함산에 돌로 쌓아 만든 석굴 사원",
       "kind": "석굴",
+      "indoor": false,
       "lat": 35.7948,
       "lng": 129.3492,
       "source": "https://www.korea.kr/news/reporterView.do?newsId=148973020"
@@ -168,6 +186,7 @@
       "name": "첨성대",
       "desc": "신라 시대의 천문 관측소",
       "kind": "유적",
+      "indoor": false,
       "lat": 35.8347,
       "lng": 129.2190,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -177,6 +196,7 @@
       "name": "대릉원",
       "desc": "신라 고분 23기가 모여 있는 곳",
       "kind": "고분",
+      "indoor": false,
       "lat": 35.8389,
       "lng": 129.2119,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -186,6 +206,7 @@
       "name": "동궁과 월지",
       "desc": "연못에 전각이 비치는 신라 별궁 터",
       "kind": "궁터",
+      "indoor": false,
       "lat": 35.8347,
       "lng": 129.2264,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -195,6 +216,7 @@
       "name": "국립경주박물관",
       "desc": "신라 역사와 미술을 전시하는 박물관",
       "kind": "박물관",
+      "indoor": true,
       "lat": 35.8290,
       "lng": 129.2280,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4181.html"
@@ -204,6 +226,7 @@
       "name": "월정교",
       "desc": "월성과 남산을 잇던 통일신라 다리",
       "kind": "다리",
+      "indoor": false,
       "lat": 35.8293,
       "lng": 129.2181,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -213,6 +236,7 @@
       "name": "교촌마을",
       "desc": "전통 한옥이 모여 있는 마을",
       "kind": "마을",
+      "indoor": false,
       "lat": 35.8296,
       "lng": 129.2149,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -222,6 +246,7 @@
       "name": "황리단길",
       "desc": "기와지붕 아래 카페와 공방이 모인 거리",
       "kind": "거리",
+      "indoor": false,
       "lat": 35.8389,
       "lng": 129.2098,
       "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
@@ -231,6 +256,7 @@
       "name": "한라산",
       "desc": "남한에서 가장 높은 산, 정상에 백록담이 있어요",
       "kind": "산",
+      "indoor": false,
       "lat": 33.3614,
       "lng": 126.5294,
       "source": "https://www.jeju.go.kr/geopark/intro/worldnatural/hallasan.htm"
@@ -240,6 +266,7 @@
       "name": "성산일출봉",
       "desc": "얕은 바다 화산 분출로 생긴 세계자연유산",
       "kind": "화산",
+      "indoor": false,
       "lat": 33.4589,
       "lng": 126.9408,
       "source": "https://www.jeju.go.kr/geopark/intro/worldnatural/seongsan.htm"
@@ -249,6 +276,7 @@
       "name": "만장굴",
       "desc": "길이 약 7.4km 용암동굴, 세계자연유산",
       "kind": "동굴",
+      "indoor": false,
       "lat": 33.5293,
       "lng": 126.7717,
       "source": "https://www.jeju.go.kr/geopark/intro/worldnatural/manganggul.htm"
@@ -258,6 +286,7 @@
       "name": "섭지코지",
       "desc": "성산일출봉이 보이는 붉은 오름과 해안 절경",
       "kind": "해안",
+      "indoor": false,
       "lat": 33.4240,
       "lng": 126.9307,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500343&menuId=DOM_000001917002000000"
@@ -267,6 +296,7 @@
       "name": "용두암",
       "desc": "용이 솟구치는 모습을 닮은 해안 바위",
       "kind": "바위",
+      "indoor": false,
       "lat": 33.5160,
       "lng": 126.5120,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500469&menuId=DOM_000001718002000000"
@@ -276,6 +306,7 @@
       "name": "천지연폭포",
       "desc": "천연기념물 난대림이 둘러싼 서귀포 폭포",
       "kind": "폭포",
+      "indoor": false,
       "lat": 33.2469,
       "lng": 126.5545,
       "source": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=39390242-bee2-4f22-b10d-513aa86647b9"
@@ -285,6 +316,7 @@
       "name": "협재해수욕장",
       "desc": "에메랄드빛 바다 너머로 비양도가 보이는 해변",
       "kind": "해변",
+      "indoor": false,
       "lat": 33.3942,
       "lng": 126.2408,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500697"
@@ -294,6 +326,7 @@
       "name": "우도",
       "desc": "소가 누운 모습을 닮은 제주의 부속섬",
       "kind": "섬",
+      "indoor": false,
       "lat": 33.5073,
       "lng": 126.9550,
       "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500477&menuId=DOM_000001718004000000"
@@ -303,6 +336,7 @@
       "name": "대포 주상절리",
       "desc": "용암이 식으며 기둥 모양으로 갈라진 해안",
       "kind": "절벽",
+      "indoor": false,
       "lat": 33.2370,
       "lng": 126.4241,
       "source": "https://www.jeju.go.kr/geopark/intro/daepocoast/intro.htm"
