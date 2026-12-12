@@ -111,9 +111,10 @@
     return box;
   }
 
-  // 동선 선은 CSS의 대표 파란색을 그대로 가져와서 색을 통일한다.
+  // 동선 선은 CSS의 진한 스카이 블루를 그대로 가져와서 색을 통일한다.
+  // (밝은 스카이 블루는 지도 위에서 잘 안 보여서 진한 쪽을 쓴다.)
   function routeColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue("--blue").trim() || "#1560d4";
+    return getComputedStyle(document.documentElement).getPropertyValue("--blue-dark").trim() || "#0369a1";
   }
 
   function fitTo(points) {
