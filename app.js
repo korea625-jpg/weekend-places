@@ -44,6 +44,38 @@
     return Number.isFinite(place.lat) && Number.isFinite(place.lng);
   }
 
+  // 장소 사진: 주소만 가리키고(파일은 저장소에 없다), 화면에 보일 때 불러온다.
+  // 사진이 없거나 못 불러오면 사진 칸을 통째로 없애고 글만 보여 준다.
+  function photoOf(place) {
+    if (!isHttpUrl(place.image)) return null;
+    const media = make("div", "card-media");
+    const frame = make("div", "card-photo");
+    const img = document.createElement("img");
+    img.alt = place.name + " 대표 사진";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => media.remove());
+    img.src = place.image;
+    frame.append(img);
+    media.append(frame);
+
+    // 저작자·라이선스를 사진 바로 아래에 적고, 출처 페이지로 이어 준다.
+    if (place.image_credit) {
+      const text = "사진: " + place.image_credit;
+      if (isHttpUrl(place.image_source)) {
+        const credit = make("a", "photo-credit", text + " ↗");
+        credit.href = place.image_source;
+        credit.target = "_blank";
+        credit.rel = "noopener noreferrer";
+        media.append(credit);
+      } else {
+        media.append(make("span", "photo-credit", text));
+      }
+    }
+    return media;
+  }
+
   function placesOf(region) {
     return data.places.filter((place) => place.region === region);
   }
@@ -279,6 +311,9 @@
         actions.append(button);
       }
       card.append(actions);
+
+      const photo = photoOf(place);
+      if (photo) card.prepend(photo);
 
       cardEls.set(place._id, card);
       cardsEl.append(card);

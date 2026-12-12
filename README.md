@@ -36,6 +36,9 @@ python -m http.server 8000
   "kind": "유적",
   "lat": 35.8347,
   "lng": 129.2190,
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cheomseongdae-1.jpg/500px-Cheomseongdae-1.jpg",
+  "image_credit": "Zsinj · CC BY-SA 4.0",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cheomseongdae-1.jpg",
   "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol163/html/post/4206.html"
 }
 ```
@@ -47,6 +50,9 @@ python -m http.server 8000
 | `desc` | 한 줄 설명(30자 이내) |
 | `kind` | 종류(한 단어, 예: 궁궐·해변·박물관) |
 | `lat`, `lng` | 지도 핀 위치(위도, 경도). 없으면 카드만 나오고 지도에는 표시되지 않습니다. |
+| `image` | 장소 대표 사진의 **웹 주소**. 사진 파일은 이 저장소에 두지 않고 주소만 적습니다. 없거나 열리지 않으면 글만 나옵니다. |
+| `image_credit` | 사진 저작자와 라이선스(예: `Zsinj · CC BY-SA 4.0`). 카드의 사진 아래에 그대로 보입니다. |
+| `image_source` | 사진의 출처 페이지(Wikimedia Commons) 주소 |
 | `source` | 참고한 웹 주소 |
 
 - 지역마다 장소는 1~10곳으로, 누구나 가는 대표 명소 위주로 담습니다.
@@ -73,6 +79,7 @@ python -m http.server 8000
 - [Leaflet](https://leafletjs.com) 1.9.4 — 지도 라이브러리
 - 지도 그림: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - 장소 위치는 OpenStreetMap 데이터를 바탕으로 찾았습니다.
+- 장소 사진: [Wikimedia Commons](https://commons.wikimedia.org)의 자유 이용 사진(공공누리 제1유형, CC BY, CC BY-SA, CC0, 퍼블릭 도메인)입니다. 저작자와 라이선스는 카드의 사진 아래와 `data/places.json`에 적혀 있습니다. 사진은 Wikimedia가 제공하는 주소에서 불러오며, 주소가 바뀌어 열리지 않으면 그 카드는 글만 보여 줍니다.
 
 ## 의견·버그
 
