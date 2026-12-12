@@ -13,10 +13,12 @@
   const mapWrapEl = document.getElementById("map-wrap");
   const mapEl = document.getElementById("map");
   const mapNoteEl = document.getElementById("map-note");
+  const indoorBtn = document.getElementById("indoor-toggle");
 
   let data = { regions: [], places: [], routes: [] };
   let selected = null;   // 고른 지역
   let routeIndex = null; // 고른 동선(null이면 전체 장소)
+  let indoorOnly = false; // '실내만' 버튼이 켜져 있나
   let activeId = null;
 
   let map = null;
@@ -78,6 +80,16 @@
 
   function placesOf(region) {
     return data.places.filter((place) => place.region === region);
+  }
+
+  // indoor가 true인 장소만 실내로 본다. 값이 없거나 애매하면 실내가 아닌 것으로 친다.
+  function isIndoor(place) {
+    return place.indoor === true;
+  }
+
+  // '실내만'이 켜져 있으면 실내 장소만 남긴다.
+  function shown(places) {
+    return indoorOnly ? places.filter(isIndoor) : places;
   }
 
   function routesOf(region) {
@@ -238,6 +250,14 @@
     });
   }
 
+  // 지역 버튼의 장소 수를 지금 보이는 기준('실내만' 여부)에 맞춘다.
+  function updateCounts() {
+    regionsEl.querySelectorAll(".chip").forEach((button) => {
+      const count = button.querySelector(".count");
+      if (count) count.textContent = String(shown(placesOf(button.dataset.region)).length);
+    });
+  }
+
   // 버튼을 다시 그리지 않고 선택 표시만 바꿔서 키보드 포커스를 유지한다.
   function markSelected() {
     regionsEl.querySelectorAll(".chip").forEach((button) => {
@@ -248,8 +268,9 @@
   function renderRoutes(region) {
     const routes = routesOf(region);
     routesEl.replaceChildren();
-    routesSectionEl.hidden = routes.length === 0;
-    if (routes.length === 0) return;
+    // '실내만'을 켜면 동선 대신 실내 장소 목록을 보여 주므로 동선 영역을 숨긴다.
+    routesSectionEl.hidden = routes.length === 0 || indoorOnly;
+    if (routesSectionEl.hidden) return;
 
     const all = make("button", "chip");
     all.type = "button";
@@ -289,6 +310,7 @@
       const top = make("div", "card-top");
       if (options.numbered) top.append(make("span", "order", String(index + 1)));
       top.append(make("span", "kind", place.kind));
+      if (isIndoor(place)) top.append(make("span", "indoor-tag", "실내"));
       card.append(top, make("h3", "", place.name), make("p", "", place.desc));
 
       if (options.numbered && index > 0 && hasCoords(place) && hasCoords(places[index - 1])) {
@@ -323,11 +345,16 @@
   /* ---------- 화면 전환 ---------- */
 
   function showAll(region) {
-    const places = placesOf(region);
+    const all = placesOf(region);
+    const places = shown(all);
     renderCards(places);
     renderPins(places);
-    if (places.length === 0) {
+    if (all.length === 0) {
       setStatus(region + " 장소는 아직 정리 중이에요. 곧 채워질 예정이에요.", "empty");
+    } else if (places.length === 0) {
+      setStatus(region + "에는 실내 장소가 아직 없어요. '실내만'을 끄면 전체 장소를 볼 수 있어요.", "empty");
+    } else if (indoorOnly) {
+      setStatus(region + " 실내 장소 " + places.length + "곳", "");
     } else {
       setStatus(region + " 가볼 만한 곳 " + places.length + "곳", "");
     }
@@ -365,6 +392,33 @@
     showAll(region);
   }
 
+  // 지역을 고르기 전에는 전체 장소를 지도에 한눈에 보여 준다.
+  function showOverview() {
+    const places = shown(data.places);
+    renderPins(places);
+    setStatus(
+      indoorOnly
+        ? "실내 장소 " + places.length + "곳이 지도에 표시돼요. 지역을 고르면 카드로 볼 수 있어요."
+        : "위에서 지역을 고르면 가볼 만한 곳이 카드로 나와요.",
+      ""
+    );
+  }
+
+  // '실내만' 버튼: 카드와 지도 핀, 지역 버튼의 장소 수가 함께 바뀐다.
+  function toggleIndoor() {
+    indoorOnly = !indoorOnly;
+    indoorBtn.setAttribute("aria-pressed", String(indoorOnly));
+    activeId = null;
+    updateCounts();
+    if (selected === null) {
+      showOverview();
+      return;
+    }
+    routeIndex = null;
+    renderRoutes(selected);
+    showAll(selected);
+  }
+
   function init(json) {
     if (!Array.isArray(json.regions) || !Array.isArray(json.places)) {
       throw new Error("places.json 형식이 올바르지 않아요.");
@@ -374,13 +428,15 @@
 
     initMap();
     renderRegions();
+    indoorBtn.querySelector(".count").textContent = data.places.filter(isIndoor).length + "곳";
+    indoorBtn.addEventListener("click", toggleIndoor);
+    indoorBtn.disabled = false; // 데이터를 불러온 뒤에만 누를 수 있다.
 
     const fromHash = decodeURIComponent(location.hash.slice(1));
     if (data.regions.includes(fromHash)) {
       select(fromHash);
     } else {
-      renderPins(data.places); // 지역을 고르기 전에는 전체 장소를 한눈에 보여 준다.
-      setStatus("위에서 지역을 고르면 가볼 만한 곳이 카드로 나와요.", "");
+      showOverview();
     }
   }
 

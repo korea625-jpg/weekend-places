@@ -398,3 +398,32 @@ a.photo-credit::after {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* 비 오는 날: '실내만' 버튼과 실내 표시 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+}
+
+.filter-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.indoor-tag {
+  padding: 2px 10px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--blue-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
