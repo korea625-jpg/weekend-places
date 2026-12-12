@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주말 어디갈까</title>
+  <meta name="description" content="이번 주말, 어디 갈지 고민될 때 지역을 골라 가볼 만한 곳을 확인하세요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="intro">이번 주말, 어디 갈지 고민될 때</p>
+      <h1>주말 어디갈까</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="region-title">
+      <h2 id="region-title" class="section-title">지역을 골라 보세요</h2>
+      <div id="regions" class="chips" role="group" aria-label="지역 선택"></div>
+    </section>
+
+    <section aria-labelledby="result-title">
+      <h2 id="result-title" class="visually-hidden">추천 장소</h2>
+      <p id="status" class="status" aria-live="polite">불러오는 중이에요…</p>
+      <ul id="cards" class="cards"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    장소 정보는 참고한 기사 기준이에요. 가기 전에 공식 안내를 한 번 더 확인해 주세요.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
